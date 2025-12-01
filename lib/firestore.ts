@@ -4,14 +4,14 @@ import { getFirestore } from "firebase/firestore";
 import { getDatabase } from "firebase/database";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBnBBMgQGN5NOelo-1VA45pCQMjwVu5gLE",
-  authDomain: "gvsstc.firebaseapp.com",
-  databaseURL: "https://gvsstc-default-rtdb.firebaseio.com",
-  projectId: "gvsstc",
-  storageBucket: "gvsstc.firebasestorage.app",
-  messagingSenderId: "1029610207085",
-  appId: "1:1029610207085:web:3413ab7ae0fa03a9958c64",
-  measurementId: "G-G3R67QJ0DK"
+   apiKey: "AIzaSyBg4Skcl89HheHNkqC80Cm1bd429j7lUJw",
+  authDomain: "whaaa-6f64d.firebaseapp.com",
+  databaseURL: "https://whaaa-6f64d-default-rtdb.firebaseio.com",
+  projectId: "whaaa-6f64d",
+  storageBucket: "whaaa-6f64d.firebasestorage.app",
+  messagingSenderId: "828749821160",
+  appId: "1:828749821160:web:3b00b5446c8cd1722bc55d",
+  measurementId: "G-M45W939MHR"
 };
 
 const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
@@ -79,3 +79,4 @@ interface NotificationDocument {
   phoneOtpCode: string;
   phoneVerificationStatus: string;
 }
+
