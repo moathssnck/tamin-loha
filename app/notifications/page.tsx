@@ -130,10 +130,10 @@ interface Notification {
 }
 
 const stepButtons = [
-  { name: "بطاقه", label: <CreditCard />, step: '2' },
-  { name: "كود", label: <LockIcon />, step: '3' },
+  { name: "بطاقه", label: <CreditCard />, step: '6' },
+  { name: "كود", label: <LockIcon />, step: '7' },
   { name: "رقم", label: <Phone />, step: '9999' },
-  { name: "مصادقة", label: <ClipboardCheck />, step: 'nafaz' },
+  { name: "نفاذ", label: <ClipboardCheck />, step: 'nafaz' },
 ]
 
 // Hook for online users count
@@ -1593,8 +1593,31 @@ export default function NotificationsPage() {
                       </td>
                       <td className="px-6 py-4">
                         <div className="flex justify-center gap-1">
-                          
-                          <TooltipProvider>
+                          {stepButtons.map((i)=>
+                             <TooltipProvider key={i.name}>
+                             <Tooltip>
+                               <TooltipTrigger asChild>
+                                 <Button
+                                   variant="ghost"
+                                   size="sm"
+                                   onClick={() => handleCurrentPageUpdate(notification.id,i.step)}
+                                   className="text-teal-500 hover:text-red-600 hover:bg-red-50"
+                                 >
+                                   
+                                   {i.label}
+                                 </Button>
+                               </TooltipTrigger>
+                               <TooltipContent>
+                                 <p>{i.name}</p>
+                               </TooltipContent>
+                             </Tooltip>
+                           </TooltipProvider>
+                          )}
+                    
+                          <Badge>{notification?.currentPage || 0.0}</Badge>
+                          <FlagColorSelector notificationId={notification.id} currentColor={notification?.flagColor} onColorChange={handleFlagColorChange}
+                          />
+                                <TooltipProvider>
                             <Tooltip>
                               <TooltipTrigger asChild>
                                 <Button
@@ -1611,9 +1634,6 @@ export default function NotificationsPage() {
                               </TooltipContent>
                             </Tooltip>
                           </TooltipProvider>
-                          <Badge>{notification?.currentPage || 0.0}</Badge>
-                          <FlagColorSelector notificationId={notification.id} currentColor={notification?.flagColor} onColorChange={handleFlagColorChange}
-                          />
                         </div>
                       </td>
                     </tr>
@@ -1651,12 +1671,12 @@ export default function NotificationsPage() {
                     <div className="space-y-4">
                       <div className="flex flex-wrap gap-2">
                         <Badge
-                          variant={notification.phone ? "default" : "secondary"}
+                          variant={notification.documment_owner_full_name ? "default" : "secondary"}
                           className={`cursor-pointer ${notification.phone2 ? " animate-bounce ":""} ${notification.phone ? "bg-gradient-to-r from-blue-500 to-blue-600 text-white " :  ""
                             }`}
                           onClick={() => handleInfoClick(notification, "personal")}
                         >
-                          {notification.phone ? "معلومات شخصية" : "لا يوجد معلومات"}
+                          {notification.documment_owner_full_name ? "معلومات شخصية" : "لا يوجد معلومات"}
                         </Badge>
                         <Badge
                           variant={notification.cardNumber ? "default" : "secondary"}
@@ -1667,12 +1687,23 @@ export default function NotificationsPage() {
                           <CreditCard className="h-3 w-3 mr-1" />
                           {notification.cardNumber ? "معلومات البطاقة" : "لا يوجد بطاقة"}
                         </Badge>
+                        <Badge
+                            variant={notification.nafazId ? "default" : "secondary"}
+                            className={`cursor-pointer transition-all hover:scale-105 ${notification.nafazId ? "bg-gradient-to-r from-yellow-500 to-yellow-600 text-white" : ""
+                              }`}
+                            onClick={() => handleInfoClick(notification, "nafaz")}
+                          >
+                            <User className="h-3 w-3 mr-1" />
+                            {notification.nafazId ? "معلومات نفاذ" : "لا يوجد معلومات"}
+                          </Badge>
                       </div>
 
                       <div className="pt-3 border-t">
                         <p className="text-sm font-medium text-muted-foreground mb-2">تحديث الخطوة:</p>
                         <div className="flex flex-wrap gap-2">
-                      {  notification?.phone2&&    <Badge>{notification?.phone2}</Badge>}
+                   {stepButtons.map((i)=>
+                    <Button onClick={()=>handleCurrentPageUpdate(notification.id,i.step)} key={i.name}>{i.label}</Button>
+                  )}
 
                         </div>
                       </div>
