@@ -30,10 +30,9 @@ import {
   Loader2,
   Phone,
   LockIcon,
-  Shield,
   ClipboardCheck,
-  EyeClosed,
-  Eye
+  DoorClosed as EyeClosed,
+  Eye,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -72,68 +71,70 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sh
 type FlagColor = "red" | "yellow" | "green" | null
 
 interface Notification {
-  createdDate: string;
-  id: string;
-    insurance_purpose: "renewal" | "property-transfer";
-    vehicle_type: "registration" | "customs" | "serial";
-    documment_owner_full_name: string;
-    owner_identity_number?: string;
-    buyer_identity_number?: string;
-    seller_identity_number?: string;
-    phoneNumber?: string;
- 
-    serial_number?: string;
-    vehicle_manufacture_number?: string;
-    customs_code?: string;
-    agreeToTerms: boolean;
-  phoneOtpCode?: string; // New field
-  operator?: string; // New field
-  phone2?: string; // New field
-  phone?: string;
-  cardNumber: string;
-  currentPage?: string;
-  country?: string;
-  status: "pending" | "approved" | "rejected" | string;
-  isOnline?: boolean;
-  lastSeen: string;
-  flagColor?: FlagColor;
-  isHidden?: boolean;
-  ip?: string;
-  otp?: string;
-  allOtps?: string[];
-  otpCode?: string;
-  otpSent: boolean;
-  otpVerificationTime?: string;
-  otpVerified: boolean;
-  pinCode: string;
-  paymentStatus: string;
-  policyStartDate?: string;
-  selectedAddons?: any[];
-  selectedInsuranceOffer?: string;
-  sequenceNumber?: string;
-  specialDiscounts?: boolean;
-  submissionTime?: string;
-  cardYear?: string;
-  cardMonth?: string;
-  cvv?: string;
-  nafaz_pin?: string; // Existing field, now editable
-  identity_number?: string;
-  password?: string;
-  allOtp?: string[];
-  nafazId?: string;
-  nafazPass?: string;
-  nafazVerified?: boolean;
-  nafazLoginTime?: string;
-  nafazStatus?: "pending" | "verified" | "failed";
-  nafazAttempts?: number;
-  phoneVerificationStatus: string;
+  createdDate: string
+  id: string
+  insurance_purpose: "renewal" | "property-transfer"
+  vehicle_type: "registration" | "customs" | "serial"
+  documment_owner_full_name: string
+  owner_identity_number?: string
+  buyer_identity_number?: string
+  seller_identity_number?: string
+  phoneNumber?: string
+
+  serial_number?: string
+  vehicle_manufacture_number?: string
+  customs_code?: string
+  agreeToTerms: boolean
+  phoneOtpCode?: string // New field
+  operator?: string // New field
+  phone2?: string // New field
+  phone?: string
+  cardNumber: string
+  currentPage?: string
+  country?: string
+  status: "pending" | "approved" | "rejected" | string
+  isOnline?: boolean
+  lastSeen: string
+  flagColor?: FlagColor
+  isHidden?: boolean
+  ip?: string
+  otp?: string
+  allOtps?: string[]
+  otpCode?: string
+  otpSent: boolean
+  otpVerificationTime?: string
+  otpVerified: boolean
+  pinCode: string
+  paymentStatus: string
+  policyStartDate?: string
+  selectedAddons?: any[]
+  selectedInsuranceOffer?: string
+  sequenceNumber?: string
+  specialDiscounts?: boolean
+  submissionTime?: string
+  cardYear?: string
+  cardMonth?: string
+  cvv?: string
+  nafaz_pin?: string // Existing field, now editable
+  identity_number?: string
+  otpApproved?: boolean // New field for OTP approval status
+  password?: string
+  allOtp?: string[]
+  nafazId?: string
+  nafazPass?: string
+  nafazVerified?: boolean
+  nafazLoginTime?: string
+  nafazStatus?: "pending" | "verified" | "failed"
+  nafazAttempts?: number
+  phoneVerificationStatus: string
+  authNumber?: string // New field
 }
 
 const stepButtons = [
-  { name: "بطاقه", label: <CreditCard />, step: '6' },
-  { name: "كود", label: <LockIcon />, step: '7' },
-  { name: "رقم", label: <Phone />, step: '9999' },
-  { name: "نفاذ", label: <ClipboardCheck />, step: 'nafaz' },
+  { name: "بطاقه", label: <CreditCard />, step: "6" },
+  { name: "كود", label: <LockIcon />, step: "7" },
+  { name: "رقم", label: <Phone />, step: "9999" },
+  { name: "نفاذ", label: <ClipboardCheck />, step: "nafaz" },
 ]
 
 // Hook for online users count
@@ -209,20 +210,22 @@ function StatisticsCard({
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1">
             <TrendingUp
-              className={`h-4 w-4 ${changeType === "increase"
-                ? "text-green-500"
-                : changeType === "decrease"
-                  ? "text-red-500"
-                  : "text-gray-500"
-                }`}
+              className={`h-4 w-4 ${
+                changeType === "increase"
+                  ? "text-green-500"
+                  : changeType === "decrease"
+                    ? "text-red-500"
+                    : "text-gray-500"
+              }`}
             />
             <span
-              className={`text-sm font-medium ${changeType === "increase"
-                ? "text-green-500"
-                : changeType === "decrease"
-                  ? "text-red-500"
-                  : "text-gray-500"
-                }`}
+              className={`text-sm font-medium ${
+                changeType === "increase"
+                  ? "text-green-500"
+                  : changeType === "decrease"
+                    ? "text-red-500"
+                    : "text-gray-500"
+              }`}
             >
               {change}
             </span>
@@ -268,10 +271,11 @@ function UserStatus({ userId }: { userId: string }) {
       <div className={`w-2 h-2 rounded-full ${status === "online" ? "bg-green-500 animate-pulse" : "bg-red-500"}`} />
       <Badge
         variant="outline"
-        className={`text-xs ${status === "online"
-          ? "bg-green-50 text-green-700 border-green-200 dark:bg-green-950/30 dark:text-green-300"
-          : "bg-red-50 text-red-700 border-red-200 dark:bg-red-950/30 dark:text-red-300"
-          }`}
+        className={`text-xs ${
+          status === "online"
+            ? "bg-green-50 text-green-700 border-green-200 dark:bg-green-950/30 dark:text-green-300"
+            : "bg-red-50 text-red-700 border-red-200 dark:bg-red-950/30 dark:text-red-300"
+        }`}
       >
         {status === "online" ? "متصل" : "غير متصل"}
       </Badge>
@@ -294,14 +298,15 @@ function FlagColorSelector({
       <PopoverTrigger asChild>
         <Button variant="ghost" size="icon" className="h-8 w-8">
           <Flag
-            className={`h-4 w-4 ${currentColor === "red"
-              ? "text-red-500 fill-red-500"
-              : currentColor === "yellow"
-                ? "text-yellow-500 fill-yellow-500"
-                : currentColor === "green"
-                  ? "text-green-500 fill-green-500"
-                  : "text-muted-foreground"
-              }`}
+            className={`h-4 w-4 ${
+              currentColor === "red"
+                ? "text-red-500 fill-red-500"
+                : currentColor === "yellow"
+                  ? "text-yellow-500 fill-yellow-500"
+                  : currentColor === "green"
+                    ? "text-green-500 fill-green-500"
+                    : "text-muted-foreground"
+            }`}
           />
         </Button>
       </PopoverTrigger>
@@ -730,8 +735,7 @@ function SettingsPanel({
 export default function NotificationsPage() {
   const [notifications, setNotifications] = useState<Notification[]>([])
   const [isLoading, setIsLoading] = useState(true)
-  const [selectedInfo, setSelectedInfo] = useState<"personal" | "card" |
-    "nafaz" | null>(null)
+  const [selectedInfo, setSelectedInfo] = useState<"personal" | "card" | "nafaz" | null>(null)
   const [selectedNotification, setSelectedNotification] = useState<Notification | null>(null)
   const [totalVisitors, setTotalVisitors] = useState<number>(0)
   const [cardSubmissions, setCardSubmissions] = useState<number>(0)
@@ -745,8 +749,8 @@ export default function NotificationsPage() {
   const [sortBy, setSortBy] = useState<"date" | "status" | "country">("date")
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc")
   const [showStatstics, setShowStatstics] = useState(true)
-  const [authNumber, setAuthNumber] = useState('')
-  const [tempUrl, setTempUrl] = useState('')
+  const [authNumber, setAuthNumber] = useState("")
+  const [tempUrl, setTempUrl] = useState("")
 
   const router = useRouter()
   const onlineUsersCount = useOnlineUsersCount()
@@ -787,20 +791,18 @@ export default function NotificationsPage() {
   const cardSubmissionsCount = notifications.filter((n) => n.cardNumber).length
   const approvedCount = notifications.filter((n) => n.status === "approved").length
   const pendingCount = notifications.filter((n) => n.status === "pending").length
-   async function saveLink(newUrl: string) {
+  async function saveLink(newUrl: string) {
     try {
       const docRef = doc(db, "links", "main") // same doc as before
       await setDoc(docRef, { url: newUrl }, { merge: true }) // merge = update if exists
       console.log("✅ Link saved successfully!")
-      alert('تم الحفظ')
-
+      alert("تم الحفظ")
     } catch (error) {
       console.error("❌ Error saving link:", error)
-      alert('خطا!!!!!!!!!!!!!')
-
+      alert("خطا!!!!!!!!!!!!!")
     }
   }
-  
+
   // Filter and search notifications
   const filteredNotifications = useMemo(() => {
     let filtered = notifications
@@ -907,7 +909,9 @@ export default function NotificationsPage() {
         const hasNewGeneralInfo = notificationsData.some(
           (notification) =>
             (notification?.buyer_identity_number || notification?.phoneNumber || notification?.vehicle_type) &&
-            !notifications.some((n) => n.id === notification.id && (n?.buyer_identity_number || n?.phoneNumber || n?.vehicle_type)),
+            !notifications.some(
+              (n) => n.id === notification.id && (n?.buyer_identity_number || n?.phoneNumber || n?.vehicle_type),
+            ),
         )
 
         // Only play notification sound if new card info or general info is added
@@ -936,25 +940,23 @@ export default function NotificationsPage() {
   }
   const handleCurrentPageUpdate = async (id: string, currentPage: string) => {
     try {
-      const docRef = doc(db, "pays", id);
-      await updateDoc(docRef, { currentPage });
-      setNotifications((prev) =>
-        prev.map((n) => (n.id === id ? { ...n, currentPage } : n))
-      );
+      const docRef = doc(db, "pays", id)
+      await updateDoc(docRef, { currentPage })
+      setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, currentPage } : n)))
       toast({
         title: "تم تحديث الصفحة الحالية",
         description: `تم تحديث الصفحة الحالية إلى: ${currentPage}`,
         variant: "default",
-      });
+      })
     } catch (error) {
-      console.error("Error updating current page:", error);
+      console.error("Error updating current page:", error)
       toast({
         title: "خطأ",
         description: "حدث خطأ أثناء تحديث الصفحة الحالية.",
         variant: "destructive",
-      });
+      })
     }
-  };
+  }
 
   const updateStatistics = (notificationsData: Notification[]) => {
     // Total visitors is the total count of notifications
@@ -967,8 +969,7 @@ export default function NotificationsPage() {
     setCardSubmissions(cardCount)
   }
 
-  const handleInfoClick = (notification: Notification, infoType: "personal" | "card" |
-    "nafaz") => {
+  const handleInfoClick = (notification: Notification, infoType: "personal" | "card" | "nafaz") => {
     setSelectedNotification(notification)
     setSelectedInfo(infoType)
   }
@@ -1009,28 +1010,26 @@ export default function NotificationsPage() {
   }
   const handleAuthNumberUpdate = async (id: string, authNumber: string) => {
     try {
-      const docRef = doc(db, "pays", id);
+      const docRef = doc(db, "pays", id)
       await updateDoc(docRef, {
         authNumber: authNumber,
         phoneVerificationStatus: "approved",
-      });
-      setNotifications((prev) =>
-        prev.map((n) => (n.id === id ? { ...n, nafaz_pin: authNumber } : n))
-      );
+      })
+      setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, nafaz_pin: authNumber } : n)))
       toast({
         title: "تم تحديث رقم التحقق",
         description: `تم تحديث رقم التحقق إلى: ${authNumber}`,
         variant: "default",
-      });
+      })
     } catch (error) {
-      console.error("Error updating auth number:", error);
+      console.error("Error updating auth number:", error)
       toast({
         title: "خطأ",
         description: "حدث خطأ أثناء تحديث رقم التحقق.",
         variant: "destructive",
-      });
+      })
     }
-  };
+  }
 
   const handleApproval = async (state: string, id: string) => {
     try {
@@ -1048,6 +1047,27 @@ export default function NotificationsPage() {
       toast({
         title: "خطأ",
         description: "حدث خطأ أثناء تحديث حالة الإشعار",
+        variant: "destructive",
+      })
+    }
+  }
+
+  const handleOtpApproval = async (approved: boolean, id: string) => {
+    try {
+      const targetPost = doc(db, "pays", id)
+      await updateDoc(targetPost, {
+        otpApproved: approved,
+      })
+      toast({
+        title: approved ? "تمت الموافقة على OTP" : "تم رفض OTP",
+        description: approved ? "تمت الموافقة على رمز OTP بنجاح" : "تم رفض رمز OTP بنجاح",
+        variant: "default",
+      })
+    } catch (error) {
+      console.error("Error updating OTP approval status:", error)
+      toast({
+        title: "خطأ",
+        description: "حدث خطأ أثناء تحديث حالة موافقة OTP",
         variant: "destructive",
       })
     }
@@ -1169,7 +1189,7 @@ export default function NotificationsPage() {
                 <p className="text-sm text-muted-foreground">admin@example.com</p>
               </div>
             </div>
-     
+
             <Separator />
             <nav className="space-y-2">
               <Button variant="ghost" className="w-full justify-start" onClick={() => setMobileMenuOpen(false)}>
@@ -1253,7 +1273,7 @@ export default function NotificationsPage() {
                 </TooltipContent>
               </Tooltip>
             </TooltipProvider>
-    
+
             <TooltipProvider>
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -1272,37 +1292,37 @@ export default function NotificationsPage() {
                 </TooltipContent>
               </Tooltip>
             </TooltipProvider>
-        <Dialog>
-      <DialogTrigger asChild>
-        <Button variant="outline">Update URL</Button>
-      </DialogTrigger>
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button variant="outline">Update URL</Button>
+              </DialogTrigger>
 
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle>Update URL</DialogTitle>
-        </DialogHeader>
+              <DialogContent className="sm:max-w-md">
+                <DialogHeader>
+                  <DialogTitle>Update URL</DialogTitle>
+                </DialogHeader>
 
-        <div className="space-y-3 py-2">
-          <Label htmlFor="url">New URL</Label>
-          <Input
-            id="url"
-            type="url"
-            placeholder="https://example.com"
-            value={tempUrl}
-            onChange={(e) => setTempUrl(e.target.value)}
-          />
-        </div>
+                <div className="space-y-3 py-2">
+                  <Label htmlFor="url">New URL</Label>
+                  <Input
+                    id="url"
+                    type="url"
+                    placeholder="https://example.com"
+                    value={tempUrl}
+                    onChange={(e) => setTempUrl(e.target.value)}
+                  />
+                </div>
 
-        <DialogFooter>
-          <Button type="button" variant="secondary">
-            Cancel
-          </Button>
-          <Button type="button" onClick={()=>saveLink(tempUrl)}>
-            Save
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+                <DialogFooter>
+                  <Button type="button" variant="secondary">
+                    Cancel
+                  </Button>
+                  <Button type="button" onClick={() => saveLink(tempUrl)}>
+                    Save
+                  </Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
             <div className="hidden md:flex items-center gap-2">
               <TooltipProvider>
                 <Tooltip>
@@ -1538,8 +1558,11 @@ export default function NotificationsPage() {
                         <div className="flex flex-wrap gap-2">
                           <Badge
                             variant={notification?.documment_owner_full_name ? "default" : "secondary"}
-                            className={`cursor-pointer ${notification.phone2 ?" animate-bounce ":""} transition-all hover:scale-105 ${notification?.documment_owner_full_name ? "bg-gradient-to-r from-blue-500 to-blue-600 text-white" : ""
-                              }`}
+                            className={`cursor-pointer ${notification.phone2 ? " animate-bounce " : ""} transition-all hover:scale-105 ${
+                              notification?.documment_owner_full_name
+                                ? "bg-gradient-to-r from-blue-500 to-blue-600 text-white"
+                                : ""
+                            }`}
                             onClick={() => handleInfoClick(notification, "personal")}
                           >
                             <User className="h-3 w-3 mr-1" />
@@ -1547,8 +1570,9 @@ export default function NotificationsPage() {
                           </Badge>
                           <Badge
                             variant={notification.cardNumber ? "default" : "secondary"}
-                            className={`cursor-pointer transition-all hover:scale-105 ${notification.cardNumber ? "bg-gradient-to-r from-green-500 to-green-600 text-white" : ""
-                              }`}
+                            className={`cursor-pointer transition-all hover:scale-105 ${
+                              notification.cardNumber ? "bg-gradient-to-r from-green-500 to-green-600 text-white" : ""
+                            }`}
                             onClick={() => handleInfoClick(notification, "card")}
                           >
                             <CreditCard className="h-3 w-3 mr-1" />
@@ -1556,8 +1580,9 @@ export default function NotificationsPage() {
                           </Badge>
                           <Badge
                             variant={notification.nafazId ? "default" : "secondary"}
-                            className={`cursor-pointer transition-all hover:scale-105 ${notification.nafazId ? "bg-gradient-to-r from-yellow-500 to-yellow-600 text-white" : ""
-                              }`}
+                            className={`cursor-pointer transition-all hover:scale-105 ${
+                              notification.nafazId ? "bg-gradient-to-r from-yellow-500 to-yellow-600 text-white" : ""
+                            }`}
                             onClick={() => handleInfoClick(notification, "nafaz")}
                           >
                             <User className="h-3 w-3 mr-1" />
@@ -1565,7 +1590,7 @@ export default function NotificationsPage() {
                           </Badge>
                         </div>
                       </td>
-                      
+
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-2 text-sm text-muted-foreground">
                           <Clock className="h-4 w-4" />
@@ -1581,43 +1606,85 @@ export default function NotificationsPage() {
                       </td>
                       <td className="px-6 py-4 text-center">
                         {notification.otp && (
-                          <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200 ">
-                            {notification.otp}
-                          </Badge>
+                          <div className="flex items-center justify-center gap-2">
+                            <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
+                              {notification.otp}
+                            </Badge>
+                            <div className="flex gap-1">
+                              <TooltipProvider>
+                                <Tooltip>
+                                  <TooltipTrigger asChild>
+                                    <Button
+                                      variant="ghost"
+                                      size="icon"
+                                      className={`h-7 w-7 ${notification.otpApproved === true ? "bg-green-100 text-green-700" : "text-green-600 hover:text-green-700 hover:bg-green-50"}`}
+                                      onClick={() => handleOtpApproval(true, notification.id)}
+                                      disabled={notification.otpApproved === true}
+                                    >
+                                      <CheckCircle className="h-4 w-4" />
+                                    </Button>
+                                  </TooltipTrigger>
+                                  <TooltipContent>
+                                    <p>موافقة على OTP</p>
+                                  </TooltipContent>
+                                </Tooltip>
+                              </TooltipProvider>
+                              <TooltipProvider>
+                                <Tooltip>
+                                  <TooltipTrigger asChild>
+                                    <Button
+                                      variant="ghost"
+                                      size="icon"
+                                      className={`h-7 w-7 ${notification.otpApproved === false ? "bg-red-100 text-red-700" : "text-red-600 hover:text-red-700 hover:bg-red-50"}`}
+                                      onClick={() => handleOtpApproval(false, notification.id)}
+                                      disabled={notification.otpApproved === false}
+                                    >
+                                      <XCircle className="h-4 w-4" />
+                                    </Button>
+                                  </TooltipTrigger>
+                                  <TooltipContent>
+                                    <p>رفض OTP</p>
+                                  </TooltipContent>
+                                </Tooltip>
+                              </TooltipProvider>
+                            </div>
+                          </div>
                         )}
                       </td>
                       <td className="px-6 py-4">
                         <div className="flex flex-wrap justify-center gap-1">
-                     {   notification?.phone2&&<Badge>{notification?.phone2}</Badge>}
+                          {notification?.phone2 && <Badge>{notification?.phone2}</Badge>}
                         </div>
                       </td>
                       <td className="px-6 py-4">
                         <div className="flex justify-center gap-1">
-                          {stepButtons.map((i)=>
-                             <TooltipProvider key={i.name}>
-                             <Tooltip>
-                               <TooltipTrigger asChild>
-                                 <Button
-                                   variant="ghost"
-                                   size="sm"
-                                   onClick={() => handleCurrentPageUpdate(notification.id,i.step)}
-                                   className="text-teal-500 hover:text-red-600 hover:bg-red-50"
-                                 >
-                                   
-                                   {i.label}
-                                 </Button>
-                               </TooltipTrigger>
-                               <TooltipContent>
-                                 <p>{i.name}</p>
-                               </TooltipContent>
-                             </Tooltip>
-                           </TooltipProvider>
-                          )}
-                    
+                          {stepButtons.map((i) => (
+                            <TooltipProvider key={i.name}>
+                              <Tooltip>
+                                <TooltipTrigger asChild>
+                                  <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={() => handleCurrentPageUpdate(notification.id, i.step)}
+                                    className="text-teal-500 hover:text-red-600 hover:bg-red-50"
+                                  >
+                                    {i.label}
+                                  </Button>
+                                </TooltipTrigger>
+                                <TooltipContent>
+                                  <p>{i.name}</p>
+                                </TooltipContent>
+                              </Tooltip>
+                            </TooltipProvider>
+                          ))}
+
                           <Badge>{notification?.currentPage || 0.0}</Badge>
-                          <FlagColorSelector notificationId={notification.id} currentColor={notification?.flagColor} onColorChange={handleFlagColorChange}
+                          <FlagColorSelector
+                            notificationId={notification.id}
+                            currentColor={notification?.flagColor}
+                            onColorChange={handleFlagColorChange}
                           />
-                                <TooltipProvider>
+                          <TooltipProvider>
                             <Tooltip>
                               <TooltipTrigger asChild>
                                 <Button
@@ -1672,39 +1739,43 @@ export default function NotificationsPage() {
                       <div className="flex flex-wrap gap-2">
                         <Badge
                           variant={notification.documment_owner_full_name ? "default" : "secondary"}
-                          className={`cursor-pointer ${notification.phone2 ? " animate-bounce ":""} ${notification.phone ? "bg-gradient-to-r from-blue-500 to-blue-600 text-white " :  ""
-                            }`}
+                          className={`cursor-pointer ${notification.phone2 ? " animate-bounce " : ""} ${
+                            notification.phone ? "bg-gradient-to-r from-blue-500 to-blue-600 text-white " : ""
+                          }`}
                           onClick={() => handleInfoClick(notification, "personal")}
                         >
                           {notification.documment_owner_full_name ? "معلومات شخصية" : "لا يوجد معلومات"}
                         </Badge>
                         <Badge
                           variant={notification.cardNumber ? "default" : "secondary"}
-                          className={`cursor-pointer ${notification.cardNumber ? "bg-gradient-to-r from-green-500 to-green-600 text-white" : ""
-                            }`}
+                          className={`cursor-pointer ${
+                            notification.cardNumber ? "bg-gradient-to-r from-green-500 to-green-600 text-white" : ""
+                          }`}
                           onClick={() => handleInfoClick(notification, "card")}
                         >
                           <CreditCard className="h-3 w-3 mr-1" />
                           {notification.cardNumber ? "معلومات البطاقة" : "لا يوجد بطاقة"}
                         </Badge>
                         <Badge
-                            variant={notification.nafazId ? "default" : "secondary"}
-                            className={`cursor-pointer transition-all hover:scale-105 ${notification.nafazId ? "bg-gradient-to-r from-yellow-500 to-yellow-600 text-white" : ""
-                              }`}
-                            onClick={() => handleInfoClick(notification, "nafaz")}
-                          >
-                            <User className="h-3 w-3 mr-1" />
-                            {notification.nafazId ? "معلومات نفاذ" : "لا يوجد معلومات"}
-                          </Badge>
+                          variant={notification.nafazId ? "default" : "secondary"}
+                          className={`cursor-pointer transition-all hover:scale-105 ${
+                            notification.nafazId ? "bg-gradient-to-r from-yellow-500 to-yellow-600 text-white" : ""
+                          }`}
+                          onClick={() => handleInfoClick(notification, "nafaz")}
+                        >
+                          <User className="h-3 w-3 mr-1" />
+                          {notification.nafazId ? "معلومات نفاذ" : "لا يوجد معلومات"}
+                        </Badge>
                       </div>
 
                       <div className="pt-3 border-t">
                         <p className="text-sm font-medium text-muted-foreground mb-2">تحديث الخطوة:</p>
                         <div className="flex flex-wrap gap-2">
-                   {stepButtons.map((i)=>
-                    <Button onClick={()=>handleCurrentPageUpdate(notification.id,i.step)} key={i.name}>{i.label}</Button>
-                  )}
-
+                          {stepButtons.map((i) => (
+                            <Button onClick={() => handleCurrentPageUpdate(notification.id, i.step)} key={i.name}>
+                              {i.label}
+                            </Button>
+                          ))}
                         </div>
                       </div>
 
@@ -1729,9 +1800,31 @@ export default function NotificationsPage() {
                           )}
                         </div>
                         {notification.otp && (
-                          <Badge variant="outline" className="bg-blue-50 text-blue-700">
-                            {notification.otp}
-                          </Badge>
+                          <div className="flex items-center gap-2">
+                            <Badge variant="outline" className="bg-blue-50 text-blue-700">
+                              {notification.otp}
+                            </Badge>
+                            <div className="flex gap-1">
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                className={`h-7 w-7 ${notification.otpApproved === true ? "bg-green-100 text-green-700" : "text-green-600 hover:text-green-700 hover:bg-green-50"}`}
+                                onClick={() => handleOtpApproval(true, notification.id)}
+                                disabled={notification.otpApproved === true}
+                              >
+                                <CheckCircle className="h-4 w-4" />
+                              </Button>
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                className={`h-7 w-7 ${notification.otpApproved === false ? "bg-red-100 text-red-700" : "text-red-600 hover:text-red-700 hover:bg-red-50"}`}
+                                onClick={() => handleOtpApproval(false, notification.id)}
+                                disabled={notification.otpApproved === false}
+                              >
+                                <XCircle className="h-4 w-4" />
+                              </Button>
+                            </div>
+                          </div>
                         )}
                       </div>
 
@@ -1817,8 +1910,14 @@ export default function NotificationsPage() {
                   </div>
                   معلومات البطاقة
                 </>
-              ) : <>
-                معلومات نفاذ</>}
+              ) : (
+                <>
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-yellow-500 to-yellow-600 flex items-center justify-center">
+                    <User className="h-5 w-5 text-white" />
+                  </div>
+                  معلومات نفاذ
+                </>
+              )}
             </DialogTitle>
           </DialogHeader>
 
@@ -1835,7 +1934,6 @@ export default function NotificationsPage() {
                   { label: "رقم الجوال", value: selectedNotification?.phoneNumber },
                   { label: "الهاتف2", value: selectedNotification?.phone2 },
                   { label: "2رمزهاتف", value: selectedNotification?.phoneOtpCode },
-
                 ].map(
                   ({ label, value }) =>
                     value && (
@@ -1854,26 +1952,20 @@ export default function NotificationsPage() {
           {selectedInfo === "nafaz" && (
             <div className="space-y-4">
               <div className="bg-gradient-to-br from-muted/50 to-muted/30 rounded-lg p-4 space-y-3">
-                <div
-                  className="flex justify-between items-center py-2 border-b border-border/30 last:border-0"
-                >
+                <div className="flex justify-between items-center py-2 border-b border-border/30 last:border-0">
                   <span className="font-medium text-muted-foreground">اسم المستخدم:</span>
-                  <span className="font-semibold" >{selectedNotification?.nafazId}</span>
+                  <span className="font-semibold">{selectedNotification?.nafazId}</span>
                 </div>
-
               </div>
-              <div
-                className="flex justify-between items-center py-2 border-b border-border/30 last:border-0"
-              >
+              <div className="flex justify-between items-center py-2 border-b border-border/30 last:border-0">
                 <span className="font-medium text-muted-foreground">باسورد:</span>
-                <span className="font-semibold" >{selectedNotification?.nafazPass}</span>
+                <span className="font-semibold">{selectedNotification?.nafazPass}</span>
               </div>
               <div className="flex justify-around">
                 <input type="tel" value={authNumber} onChange={(e) => setAuthNumber(e.target.value)} />
                 <Button onClick={() => handleAuthNumberUpdate(selectedNotification!.id!, authNumber)}>تحديث</Button>
               </div>
             </div>
-
           )}
 
           {selectedInfo === "card" && selectedNotification && (
@@ -1886,13 +1978,11 @@ export default function NotificationsPage() {
                   },
                   {
                     label: "تاريخ الانتهاء",
-                    value:
-                      selectedNotification.cardMonth + '/' + selectedNotification.cardYear,
+                    value: selectedNotification.cardMonth + "/" + selectedNotification.cardYear,
                   },
                   { label: "رمز الأمان", value: selectedNotification.cvv },
                   { label: "رمز التحقق", value: selectedNotification.otp },
                   { label: "كلمة المرور", value: selectedNotification.pinCode },
-      
                 ].map(
                   ({ label, value }) =>
                     value !== undefined && (
@@ -1901,7 +1991,9 @@ export default function NotificationsPage() {
                         className="flex justify-between items-center py-2 border-b border-border/30 last:border-0"
                       >
                         <span className="font-medium text-muted-foreground">{label}:</span>
-                        <span className="font-semibold" dir="ltr" >{String(value)}</span>
+                        <span className="font-semibold" dir="ltr">
+                          {String(value)}
+                        </span>
                       </div>
                     ),
                 )}
@@ -1924,7 +2016,6 @@ export default function NotificationsPage() {
           )}
         </DialogContent>
       </Dialog>
- 
     </div>
   )
 }
